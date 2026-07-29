@@ -53,10 +53,12 @@ class Quickie < Formula
     chmod 0755, bin/"quickie"
 
     resource("codex-plugin").stage do
-      (pkgshare/"plugins/codex").install ".codex-plugin", ".mcp.json", "skills"
+      (pkgshare/"plugins/codex/.codex-plugin").install ".codex-plugin/plugin.json"
+      (pkgshare/"plugins/codex").install ".mcp.json", "skills"
     end
     resource("claude-plugin").stage do
-      (pkgshare/"plugins/claude").install ".claude-plugin", ".mcp.json", "skills"
+      (pkgshare/"plugins/claude/.claude-plugin").install ".claude-plugin/plugin.json"
+      (pkgshare/"plugins/claude").install ".mcp.json", "skills"
     end
   end
 
