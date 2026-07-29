@@ -4,25 +4,25 @@ class Quickie < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/dennisvink/quickie/releases/download/v0.0.0/quicky-darwin-arm64-0.0.0"
-      sha256 "2c046b7ec78d3cbe8e4e7b6886601282c4d69162cd3a56e46cd714c48aa94e8c"
+      url "https://github.com/dennisvink/quickie/releases/download/v0.0.1/quicky-darwin-arm64-0.0.1"
+      sha256 "9d1e9a84043fea2853982eeeda621137dbca88295120d64a704534cff6165e5c"
     end
 
     on_intel do
-      url "https://github.com/dennisvink/quickie/releases/download/v0.0.0/quicky-darwin-amd64-0.0.0"
-      sha256 "37fab446c00e9e79cbed5b60a16784798897eb549eadaef8a0bbcef106b4d8e6"
+      url "https://github.com/dennisvink/quickie/releases/download/v0.0.1/quicky-darwin-amd64-0.0.1"
+      sha256 "035e805e2379d76eeadbfc0d705bb642918b9c71c1b1ca4bc6eb4e582290cdc6"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/dennisvink/quickie/releases/download/v0.0.0/quicky-linux-arm64-0.0.0"
-      sha256 "7affb040b1a410712854a0bf9ac5de1c0ad7cfeb5755c8a99847b5c95034436e"
+      url "https://github.com/dennisvink/quickie/releases/download/v0.0.1/quicky-linux-arm64-0.0.1"
+      sha256 "f043b4e5e62a959fb9fb77e0d8736fe8a98d8af9be6d08489fda29882c9056dc"
     end
 
     on_intel do
-      url "https://github.com/dennisvink/quickie/releases/download/v0.0.0/quicky-linux-amd64-0.0.0"
-      sha256 "fa1e808b5e0dc2618f15d254a2a5ca255c8da79e9b728b660a09b332e5dbda7d"
+      url "https://github.com/dennisvink/quickie/releases/download/v0.0.1/quicky-linux-amd64-0.0.1"
+      sha256 "780b3b38d16720fa417474e55462a25ff0ebe3776ae12e641346afdf384a84b7"
     end
   end
 
