@@ -53,12 +53,16 @@ class Quickie < Formula
     chmod 0755, bin/"quickie"
 
     resource("codex-plugin").stage do
-      (pkgshare/"plugins/codex/.codex-plugin").install ".codex-plugin/plugin.json"
-      (pkgshare/"plugins/codex").install ".mcp.json", "skills"
+      # Homebrew enters the sole visible top-level directory ("skills") while
+      # staging archives whose other top-level entries are dotfiles.
+      source_root = (Pathname.pwd/".mcp.json").exist? ? Pathname.pwd : Pathname.pwd.parent
+      (pkgshare/"plugins/codex/.codex-plugin").install source_root/".codex-plugin/plugin.json"
+      (pkgshare/"plugins/codex").install source_root/".mcp.json", source_root/"skills"
     end
     resource("claude-plugin").stage do
-      (pkgshare/"plugins/claude/.claude-plugin").install ".claude-plugin/plugin.json"
-      (pkgshare/"plugins/claude").install ".mcp.json", "skills"
+      source_root = (Pathname.pwd/".mcp.json").exist? ? Pathname.pwd : Pathname.pwd.parent
+      (pkgshare/"plugins/claude/.claude-plugin").install source_root/".claude-plugin/plugin.json"
+      (pkgshare/"plugins/claude").install source_root/".mcp.json", source_root/"skills"
     end
   end
 
