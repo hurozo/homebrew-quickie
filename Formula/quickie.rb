@@ -4,44 +4,44 @@ class Quickie < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/dennisvink/quickie/releases/download/v0.1.1/quicky-darwin-arm64-0.1.1"
-      sha256 "77d742f8d9fe502ea4bb85f2e95d9015e19e2bcd6da015465c6064f67497c898"
+      url "https://github.com/dennisvink/quickie/releases/download/v0.1.2/quickie-darwin-arm64-0.1.2"
+      sha256 "2d42fd909795631803268117523217182cac5845f6b1189e35d98f8132d43427"
     end
 
     on_intel do
-      url "https://github.com/dennisvink/quickie/releases/download/v0.1.1/quicky-darwin-amd64-0.1.1"
-      sha256 "06d89f69730717db7b3916e26bde6428f99399bba55114fc6f41083e29ac0536"
+      url "https://github.com/dennisvink/quickie/releases/download/v0.1.2/quickie-darwin-amd64-0.1.2"
+      sha256 "845954c36ae89e5c7e7e0ac5d8d5dcec37592b0d45911ca38a2cf4b2340d1a7e"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/dennisvink/quickie/releases/download/v0.1.1/quicky-linux-arm64-0.1.1"
-      sha256 "da98d4f8db856ff48412e5c2b87dd2a2c82cda581845251c8735ca48f30b51c7"
+      url "https://github.com/dennisvink/quickie/releases/download/v0.1.2/quickie-linux-arm64-0.1.2"
+      sha256 "b0152b4c15969286c154edcdfc608685aa587ea4afa57e2573ea664b95f1d6fd"
     end
 
     on_intel do
-      url "https://github.com/dennisvink/quickie/releases/download/v0.1.1/quicky-linux-amd64-0.1.1"
-      sha256 "3934e9dd9c1c78a898f14eb08fa44ffe043ac7144e07f6fa62e4f580982d372c"
+      url "https://github.com/dennisvink/quickie/releases/download/v0.1.2/quickie-linux-amd64-0.1.2"
+      sha256 "f0922605a3e9c6299113c301547e7c823c50b166a60c530d25e7fc839d87ad04"
     end
   end
 
   resource "codex-plugin" do
-    url "https://github.com/dennisvink/quickie/releases/download/v0.1.1/quickie-codex-plugin-0.1.1.zip"
-    sha256 "bfdb0c1fe7bee571940bf24f1c03a9452b6034e2063c7ce245ad5fdb83ba5ea5"
+    url "https://github.com/dennisvink/quickie/releases/download/v0.1.2/quickie-codex-plugin-0.1.2.zip"
+    sha256 "da4f83c6eb059136e3a6c94a8e7c7d1ac6866dbec98c9ca685bfc0e7cb158da9"
   end
 
   resource "claude-plugin" do
-    url "https://github.com/dennisvink/quickie/releases/download/v0.1.1/quickie-claude-plugin-0.1.1.zip"
-    sha256 "8327912d353b29dfa53273c18096a0cf6e15dfd79ab7cf8541244d71e07ac059"
+    url "https://github.com/dennisvink/quickie/releases/download/v0.1.2/quickie-claude-plugin-0.1.2.zip"
+    sha256 "f8141b03c0d70763c4c0e5b080c3562b0763309807e596010fe0b623a45c6f18"
   end
 
   def install
     binary_name =
       if OS.mac?
-        Hardware::CPU.arm? ? "quicky-darwin-arm64-#{version}" : "quicky-darwin-amd64-#{version}"
+        Hardware::CPU.arm? ? "quickie-darwin-arm64-#{version}" : "quickie-darwin-amd64-#{version}"
       elsif OS.linux?
-        Hardware::CPU.arm? ? "quicky-linux-arm64-#{version}" : "quicky-linux-amd64-#{version}"
+        Hardware::CPU.arm? ? "quickie-linux-arm64-#{version}" : "quickie-linux-amd64-#{version}"
       else
         odie "Unsupported platform for quickie"
       end
