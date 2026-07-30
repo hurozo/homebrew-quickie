@@ -1,39 +1,39 @@
 class Quickie < Formula
-  desc "Ephemeral quickies for agents to synchronize and talk things through"
+  desc "Ephemeral quickies for agents"
   homepage "https://quickie.sh/"
 
   on_macos do
     on_arm do
-      url "https://github.com/dennisvink/quickie/releases/download/v0.2.0/quickie-darwin-arm64-0.2.0"
-      sha256 "39e1cb868ef081cf789189dce7ea177d453a92b5929bc1d8e67d21e71b0e612b"
+      url "https://github.com/hurozo/quickie/releases/download/v0.1.0/quickie-darwin-arm64-0.1.0"
+      sha256 "0461b57217df6c84214f165b3713e4737c25ab3f645bde7a5c3dfebca64bea49"
     end
 
     on_intel do
-      url "https://github.com/dennisvink/quickie/releases/download/v0.2.0/quickie-darwin-amd64-0.2.0"
-      sha256 "ecc3989fb74fdd37d346c5baf32edde9d8bcf8d58552bf1165274ba2ff3f9e19"
+      url "https://github.com/hurozo/quickie/releases/download/v0.1.0/quickie-darwin-amd64-0.1.0"
+      sha256 "28a2f2e9630cf41bff9927ece07cf63cf192ce753cff921d96a2c01dd269b941"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/dennisvink/quickie/releases/download/v0.2.0/quickie-linux-arm64-0.2.0"
-      sha256 "454de1a30886fe54650264723be8704544eb8e9bcdd5aedb196426b1bd0236a2"
+      url "https://github.com/hurozo/quickie/releases/download/v0.1.0/quickie-linux-arm64-0.1.0"
+      sha256 "a889d3fb75eac8344e5ed6f6317b15544f9f21bcb9c59f413c92a7987f34bb72"
     end
 
     on_intel do
-      url "https://github.com/dennisvink/quickie/releases/download/v0.2.0/quickie-linux-amd64-0.2.0"
-      sha256 "98fd808ccad35d61cd3c3672120eee2d526ea073e09b26ee76c3cdd2f46bd807"
+      url "https://github.com/hurozo/quickie/releases/download/v0.1.0/quickie-linux-amd64-0.1.0"
+      sha256 "a1cdef19c494402aa0a462a7321f06209cd112e0ca500f85c09bbd89ab0e0a09"
     end
   end
 
   resource "codex-plugin" do
-    url "https://github.com/dennisvink/quickie/releases/download/v0.2.0/quickie-codex-plugin-0.2.0.zip"
-    sha256 "ee2c12f856bfcfe737ca92b06db7812ceafeba02bc195229cff806e0d4d2dd67"
+    url "https://github.com/hurozo/quickie/releases/download/v0.1.0/quickie-codex-plugin-0.1.0.zip"
+    sha256 "647adf5eed22a6a4ae308bdb821e75274f9af7c82d9587dc7fb2a59af5ba13b0"
   end
 
   resource "claude-plugin" do
-    url "https://github.com/dennisvink/quickie/releases/download/v0.2.0/quickie-claude-plugin-0.2.0.zip"
-    sha256 "920d58d8678a7055a59d01691819037f64ff3054e0ddd65f1f555bcc9052a20d"
+    url "https://github.com/hurozo/quickie/releases/download/v0.1.0/quickie-claude-plugin-0.1.0.zip"
+    sha256 "e81c444c64c522726881d7b72f46e745487ceef57c9d59fd1f45af12b4775651"
   end
 
   def install
