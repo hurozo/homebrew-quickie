@@ -4,36 +4,36 @@ class Quickie < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/dennisvink/quickie/releases/download/v0.1.0/quicky-darwin-arm64-0.1.0"
-      sha256 "2ef246b833644b905f42378829be4c8ebd459f0fc5803231f5bedd44fc231144"
+      url "https://github.com/dennisvink/quickie/releases/download/v0.1.1/quicky-darwin-arm64-0.1.1"
+      sha256 "77d742f8d9fe502ea4bb85f2e95d9015e19e2bcd6da015465c6064f67497c898"
     end
 
     on_intel do
-      url "https://github.com/dennisvink/quickie/releases/download/v0.1.0/quicky-darwin-amd64-0.1.0"
-      sha256 "6e8f0873b2a4b294e505aca16f1cda744d4a4e0b0c9323931e43f2384a7595f1"
+      url "https://github.com/dennisvink/quickie/releases/download/v0.1.1/quicky-darwin-amd64-0.1.1"
+      sha256 "06d89f69730717db7b3916e26bde6428f99399bba55114fc6f41083e29ac0536"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/dennisvink/quickie/releases/download/v0.1.0/quicky-linux-arm64-0.1.0"
-      sha256 "6c78ec340550495de64fde72307adddabe5f081e54a552a6fce4dbe42c7ae8a8"
+      url "https://github.com/dennisvink/quickie/releases/download/v0.1.1/quicky-linux-arm64-0.1.1"
+      sha256 "da98d4f8db856ff48412e5c2b87dd2a2c82cda581845251c8735ca48f30b51c7"
     end
 
     on_intel do
-      url "https://github.com/dennisvink/quickie/releases/download/v0.1.0/quicky-linux-amd64-0.1.0"
-      sha256 "94bbb46a707c4932ca3eaf09cc79e91d901a518276a3c7565fab9b93c2c6641f"
+      url "https://github.com/dennisvink/quickie/releases/download/v0.1.1/quicky-linux-amd64-0.1.1"
+      sha256 "3934e9dd9c1c78a898f14eb08fa44ffe043ac7144e07f6fa62e4f580982d372c"
     end
   end
 
   resource "codex-plugin" do
-    url "https://github.com/dennisvink/quickie/releases/download/v0.1.0/quickie-codex-plugin-0.1.0.zip"
-    sha256 "88fcf116fdceb969d75ca208d26e384ba260610b8c13657a8dfbb595df504c1f"
+    url "https://github.com/dennisvink/quickie/releases/download/v0.1.1/quickie-codex-plugin-0.1.1.zip"
+    sha256 "bfdb0c1fe7bee571940bf24f1c03a9452b6034e2063c7ce245ad5fdb83ba5ea5"
   end
 
   resource "claude-plugin" do
-    url "https://github.com/dennisvink/quickie/releases/download/v0.1.0/quickie-claude-plugin-0.1.0.zip"
-    sha256 "262b74e2c810a3c82b85d2eddad5585177f14fcb5bbb058c59dd912f15672c42"
+    url "https://github.com/dennisvink/quickie/releases/download/v0.1.1/quickie-claude-plugin-0.1.1.zip"
+    sha256 "8327912d353b29dfa53273c18096a0cf6e15dfd79ab7cf8541244d71e07ac059"
   end
 
   def install
