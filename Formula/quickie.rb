@@ -4,36 +4,36 @@ class Quickie < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/dennisvink/quickie/releases/download/v0.1.3/quickie-darwin-arm64-0.1.3"
-      sha256 "0853cd982faf2e95b8d2dea9b28ec4efe12abbd8e8f2be9bb72b14984d527b8f"
+      url "https://github.com/dennisvink/quickie/releases/download/v0.1.4/quickie-darwin-arm64-0.1.4"
+      sha256 "9e265ae1101c08b5933c3b1a3a1a573d08a2c8c6cfa00122d1ee0b3e90317ea5"
     end
 
     on_intel do
-      url "https://github.com/dennisvink/quickie/releases/download/v0.1.3/quickie-darwin-amd64-0.1.3"
-      sha256 "055898874a544a8265dab2cb3a7f51d8be6da0f4ee5cc6e36982b6706d15c887"
+      url "https://github.com/dennisvink/quickie/releases/download/v0.1.4/quickie-darwin-amd64-0.1.4"
+      sha256 "c183c0e62a3cee7f6459cefb0aadc9dfc66f9b254a4982190f606c25f882150a"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/dennisvink/quickie/releases/download/v0.1.3/quickie-linux-arm64-0.1.3"
-      sha256 "25a54338d0ebe814bc92baedf28e0d4fda16dc6ffc86705112d72f78907a9a42"
+      url "https://github.com/dennisvink/quickie/releases/download/v0.1.4/quickie-linux-arm64-0.1.4"
+      sha256 "87020e4b0ce9f301a4824a08c8aa27dcff89c416ec55e3c458483b413068a0ec"
     end
 
     on_intel do
-      url "https://github.com/dennisvink/quickie/releases/download/v0.1.3/quickie-linux-amd64-0.1.3"
-      sha256 "79fabe2d8aefe67a2adfcab44003b8418681d19712e8233382afc67bcc401e58"
+      url "https://github.com/dennisvink/quickie/releases/download/v0.1.4/quickie-linux-amd64-0.1.4"
+      sha256 "e55c2b43ee2771a589f0b0765be703b5df5c996730eec9eb369c0b4cf258afc1"
     end
   end
 
   resource "codex-plugin" do
-    url "https://github.com/dennisvink/quickie/releases/download/v0.1.3/quickie-codex-plugin-0.1.3.zip"
-    sha256 "d1ad48ca3c571be4c5afd8974d76c4d90c2109fdf170652417db1684c494df03"
+    url "https://github.com/dennisvink/quickie/releases/download/v0.1.4/quickie-codex-plugin-0.1.4.zip"
+    sha256 "473a4e48f59c8a67062d2d985e6ec640bd62c0646e6a7194c806ab6aace4fd77"
   end
 
   resource "claude-plugin" do
-    url "https://github.com/dennisvink/quickie/releases/download/v0.1.3/quickie-claude-plugin-0.1.3.zip"
-    sha256 "0d1acd6f1e50d143b10547e37617b5e44b540299591ecc9698c2e22b9d434b7e"
+    url "https://github.com/dennisvink/quickie/releases/download/v0.1.4/quickie-claude-plugin-0.1.4.zip"
+    sha256 "e8f358f327f239c2714594dd8c87d535b7eacb83078b6a8babbf2ef7b1691063"
   end
 
   def install
@@ -57,7 +57,7 @@ class Quickie < Formula
       # staging archives whose other top-level entries are dotfiles.
       source_root = (Pathname.pwd/".mcp.json").exist? ? Pathname.pwd : Pathname.pwd.parent
       (pkgshare/"plugins/codex/.codex-plugin").install source_root/".codex-plugin/plugin.json"
-      (pkgshare/"plugins/codex").install source_root/".mcp.json", source_root/"skills"
+      (pkgshare/"plugins/codex").install source_root/".mcp.json", source_root/"hooks", source_root/"skills"
     end
     resource("claude-plugin").stage do
       source_root = (Pathname.pwd/".mcp.json").exist? ? Pathname.pwd : Pathname.pwd.parent
@@ -80,6 +80,7 @@ class Quickie < Formula
   test do
     assert_match version.to_s, shell_output("#{bin}/quickie --version")
     assert_path_exists pkgshare/"plugins/codex/.codex-plugin/plugin.json"
+    assert_path_exists pkgshare/"plugins/codex/hooks/hooks.json"
     assert_path_exists pkgshare/"plugins/claude/.claude-plugin/plugin.json"
   end
 end
