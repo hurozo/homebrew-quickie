@@ -4,36 +4,36 @@ class Quickie < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/hurozo/quickie/releases/download/v0.2.1/quickie-darwin-arm64-0.2.1"
-      sha256 "9ca0b512b5efeff1cfdda19f4262cd6d663b560e9e7d2c679bcb01766966df90"
+      url "https://github.com/hurozo/quickie/releases/download/v0.2.2/quickie-darwin-arm64-0.2.2"
+      sha256 "4ca98f3092736fd4ab273d5ffc6f75f6570a978ee2783330d40e1024ae969488"
     end
 
     on_intel do
-      url "https://github.com/hurozo/quickie/releases/download/v0.2.1/quickie-darwin-amd64-0.2.1"
-      sha256 "8cdebc28a496b4b0f586bc7b56f15768bbaf149fd4c7949f4931bc814e553340"
+      url "https://github.com/hurozo/quickie/releases/download/v0.2.2/quickie-darwin-amd64-0.2.2"
+      sha256 "b0227aa4940118472e477026bd8698a6eb0890f78b983fe4e2f4bd39eefabeea"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/hurozo/quickie/releases/download/v0.2.1/quickie-linux-arm64-0.2.1"
-      sha256 "2e12a8538788c6d53658ce1496ba01141d097deb7d7a858c85ed276e364cd6e3"
+      url "https://github.com/hurozo/quickie/releases/download/v0.2.2/quickie-linux-arm64-0.2.2"
+      sha256 "2ecec9eb634cfc458848a8f36881e12a86cf843163554104e06eca3e4b71db42"
     end
 
     on_intel do
-      url "https://github.com/hurozo/quickie/releases/download/v0.2.1/quickie-linux-amd64-0.2.1"
-      sha256 "9513b8099cb0434cf31f5789823d84936a5db8631bde71258685a3a7d45528b9"
+      url "https://github.com/hurozo/quickie/releases/download/v0.2.2/quickie-linux-amd64-0.2.2"
+      sha256 "48bd02a8ff25b7353c01be5a59306d3fa09f00f232b01b1c73924e15cad511c3"
     end
   end
 
   resource "codex-plugin" do
-    url "https://github.com/hurozo/quickie/releases/download/v0.2.1/quickie-codex-plugin-0.2.1.zip"
-    sha256 "f32e631bc25fb69c47ff10492e2608ef0a4000e47cb9c98c168653bf5c3c8c04"
+    url "https://github.com/hurozo/quickie/releases/download/v0.2.2/quickie-codex-plugin-0.2.2.zip"
+    sha256 "55343f80d584958a2cbe1bf2373a8066a6d9fd24623f787cfb72c8a46281fa4b"
   end
 
   resource "claude-plugin" do
-    url "https://github.com/hurozo/quickie/releases/download/v0.2.1/quickie-claude-plugin-0.2.1.zip"
-    sha256 "d4d7995d35de44ab6746f619f15517b80b932bfe1b646aec3a8caa04643d250c"
+    url "https://github.com/hurozo/quickie/releases/download/v0.2.2/quickie-claude-plugin-0.2.2.zip"
+    sha256 "ce3989e38e7caca28708ef157cc81d1c1b28ea32773d40bbfeec98342380d572"
   end
 
   def install
@@ -65,15 +65,6 @@ class Quickie < Formula
       (pkgshare/"plugins/claude/.claude-plugin").install source_root/".claude-plugin/plugin.json"
       (pkgshare/"plugins/claude").install source_root/".mcp.json", source_root/"skills"
     end
-  end
-
-  def post_install
-    home = Pathname(Dir.home)
-    codex_plugin = home/".codex/plugins/cache/personal/quickie"
-    claude_plugin = home/".claude/skills/quickie"
-
-    system bin/"quickie", "install", "--codex" if codex_plugin.directory?
-    system bin/"quickie", "install", "--claude" if claude_plugin.directory?
   end
 
   def caveats
