@@ -4,36 +4,36 @@ class Quickie < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/hurozo/quickie/releases/download/v0.3.0/quickie-darwin-arm64-0.3.0"
-      sha256 "a82a59b2f8449d606fc1e072816812b64f8d5d204583c77e70092a68a10e9884"
+      url "https://github.com/hurozo/quickie/releases/download/v0.4.0/quickie-darwin-arm64-0.4.0"
+      sha256 "dc75f99d6058bfcb41bb327207d07e7c3deb2ef1ead3d9aec7864b0d6b04b7fb"
     end
 
     on_intel do
-      url "https://github.com/hurozo/quickie/releases/download/v0.3.0/quickie-darwin-amd64-0.3.0"
-      sha256 "00864fa72dba00a544dac1f6942f19db0f5b19a0624be06213af8176ea3ae845"
+      url "https://github.com/hurozo/quickie/releases/download/v0.4.0/quickie-darwin-amd64-0.4.0"
+      sha256 "73ec93df281d5302a72c6fe899c9b0cd251c80ff3dd154500c0e72b7ef957a4f"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/hurozo/quickie/releases/download/v0.3.0/quickie-linux-arm64-0.3.0"
-      sha256 "770b09cf270adb06e2b492212fa583ce53608d7470505fe1875b9d9e4a899d4d"
+      url "https://github.com/hurozo/quickie/releases/download/v0.4.0/quickie-linux-arm64-0.4.0"
+      sha256 "7be0df11082e4fe13a9195958c716af63be6d13557040ec67acc2a58c7d82534"
     end
 
     on_intel do
-      url "https://github.com/hurozo/quickie/releases/download/v0.3.0/quickie-linux-amd64-0.3.0"
-      sha256 "f4b7973d03c77239f70c8870d5cd4de1abcb0b43a396d049c3149dd82117e4dc"
+      url "https://github.com/hurozo/quickie/releases/download/v0.4.0/quickie-linux-amd64-0.4.0"
+      sha256 "325e421e55f5ee8161c9fd1312bd7f75487176c1546ce569ff9c5600355a3d49"
     end
   end
 
   resource "codex-plugin" do
-    url "https://github.com/hurozo/quickie/releases/download/v0.3.0/quickie-codex-plugin-0.3.0.zip"
-    sha256 "fe68de7b4f528725bde14acda984176055f30040429c0f064d6800e3fbe6720f"
+    url "https://github.com/hurozo/quickie/releases/download/v0.4.0/quickie-codex-plugin-0.4.0.zip"
+    sha256 "a429a6cc8a46f55bd2526d066732d90c019575f28d6c8f594a7e4adfa434348c"
   end
 
   resource "claude-plugin" do
-    url "https://github.com/hurozo/quickie/releases/download/v0.3.0/quickie-claude-plugin-0.3.0.zip"
-    sha256 "da21ad61fe563b908e8b26ea70aa6b4f4d7315c266edccedc47dfa3ca1e5ee02"
+    url "https://github.com/hurozo/quickie/releases/download/v0.4.0/quickie-claude-plugin-0.4.0.zip"
+    sha256 "fe37002dc7a8f3f977b9681b8bb334d112a25e3450fc5200cdfcdee6bc69c56a"
   end
 
   def install
@@ -58,7 +58,7 @@ class Quickie < Formula
       # staging archives whose other top-level entries are dotfiles.
       source_root = (Pathname.pwd/".mcp.json").exist? ? Pathname.pwd : Pathname.pwd.parent
       (pkgshare/"plugins/codex/.codex-plugin").install source_root/".codex-plugin/plugin.json"
-      (pkgshare/"plugins/codex").install source_root/".mcp.json", source_root/"hooks", source_root/"skills"
+      (pkgshare/"plugins/codex").install source_root/".mcp.json", source_root/"skills"
     end
     resource("claude-plugin").stage do
       source_root = (Pathname.pwd/".mcp.json").exist? ? Pathname.pwd : Pathname.pwd.parent
@@ -84,8 +84,9 @@ class Quickie < Formula
   test do
     assert_match version.to_s, shell_output("#{bin}/quickie --version")
     assert_path_exists pkgshare/"plugins/codex/.codex-plugin/plugin.json"
-    assert_path_exists pkgshare/"plugins/codex/hooks/hooks.json"
+    assert_match "--codex-push", (pkgshare/"plugins/codex/.mcp.json").read
     assert_path_exists pkgshare/"plugins/claude/.claude-plugin/plugin.json"
+    assert_match "--channel", (pkgshare/"plugins/claude/.mcp.json").read
     assert_predicate bin/"quicky", :symlink?
   end
 end
