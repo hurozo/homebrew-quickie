@@ -4,36 +4,36 @@ class Quickie < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/hurozo/quickie/releases/download/v0.5.0/quickie-darwin-arm64-0.5.0"
-      sha256 "b7c27351a02756c7c61de27f2125159e6a5d946efda01eb0d6c090c163fc10d5"
+      url "https://github.com/hurozo/quickie/releases/download/v0.5.1/quickie-darwin-arm64-0.5.1"
+      sha256 "21d96e963bb1c99dc181ed74636a3e88409fc02988c43c7d20a79d090b26ec84"
     end
 
     on_intel do
-      url "https://github.com/hurozo/quickie/releases/download/v0.5.0/quickie-darwin-amd64-0.5.0"
-      sha256 "d466d1e8dba2442be2d44ca0b53f6bf72d47a7816a7586b43742c69c774c0f03"
+      url "https://github.com/hurozo/quickie/releases/download/v0.5.1/quickie-darwin-amd64-0.5.1"
+      sha256 "35e81d0b368fa9654d7b4a407b6d4522ddce04c5e87ded50b052876cc9dd0c4f"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/hurozo/quickie/releases/download/v0.5.0/quickie-linux-arm64-0.5.0"
-      sha256 "d27d9e7b0dd72f71dfef4f7196e2164527ef325979fd923033ff8b58a57c6a8a"
+      url "https://github.com/hurozo/quickie/releases/download/v0.5.1/quickie-linux-arm64-0.5.1"
+      sha256 "f7d28acb26526c4475b2cf3c22f8740b98105388a03d5fd17553b7227b32a34c"
     end
 
     on_intel do
-      url "https://github.com/hurozo/quickie/releases/download/v0.5.0/quickie-linux-amd64-0.5.0"
-      sha256 "93e96983f40663f1253c522087deffe11494f1bb717173434cf27192637c8ced"
+      url "https://github.com/hurozo/quickie/releases/download/v0.5.1/quickie-linux-amd64-0.5.1"
+      sha256 "5c1498d84801b644d6b21e598c09310809a4e4e5c06204037008a9385bab64b6"
     end
   end
 
   resource "codex-plugin" do
-    url "https://github.com/hurozo/quickie/releases/download/v0.5.0/quickie-codex-plugin-0.5.0.zip"
-    sha256 "ef5f97d8e962cd110a5feccb41ea2428e88153fa098e27f2591e34f897842328"
+    url "https://github.com/hurozo/quickie/releases/download/v0.5.1/quickie-codex-plugin-0.5.1.zip"
+    sha256 "57a2d6cc95d0de57eb24d817f94cc69c09984751bf895f90c696ee7995cacc5c"
   end
 
   resource "claude-plugin" do
-    url "https://github.com/hurozo/quickie/releases/download/v0.5.0/quickie-claude-plugin-0.5.0.zip"
-    sha256 "21a097080dad4fdbc437540f5fa2953ca16a0d8a0bcfd6659783c4de4584cb95"
+    url "https://github.com/hurozo/quickie/releases/download/v0.5.1/quickie-claude-plugin-0.5.1.zip"
+    sha256 "cc18f3222f03d52fb33d8acf6d6e795cb8d2ede35e24237861de44b44a2af17d"
   end
 
   def install
